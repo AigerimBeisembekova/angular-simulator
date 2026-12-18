@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import './training';
 import { Color } from '../enums/color';
 import { Collection } from './collection';
+import { FormsModule } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 
 interface Tour {
   name: string;
@@ -10,30 +12,54 @@ interface Tour {
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [FormsModule, DatePipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-
 export class AppComponent {
-  companyName = 'РУМТИБЕТ';
+  protected readonly companyName = 'РУМТИБЕТ';
 
-  isPrimaryColor(color: Color): boolean {
-    return color === Color.Red || color === Color.Blue || color === Color.Green;
-  }
+  protected readonly advantages = [
+    {
+      icon: 'images/programs-first-icon.svg',
+      iconBg: 'images/programs-first-icon-bg.svg',
+      title: 'Опытный гид',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    },
+    {
+      icon: 'images/programs-second-icon.svg',
+      iconBg: 'images/programs-second-icon-bg.svg',
+      title: 'Безопасный поход',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    },
+    {
+      icon: 'images/programs-third-icon.svg',
+      iconBg: 'images/programs-third-icon-bg.svg',
+      title: 'Лояльные цены',
+      description:
+        'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+    },
+  ];
 
-  saveLastVisit(): void {
-    localStorage.setItem('lastVisit', new Date().toISOString());
-  }
+  protected selectedLocation = '';
+  protected selectedDate = '';
+  protected selectedParticipants = '';
 
-  saveVisitCount(): void {
-    const current = Number(localStorage.getItem('visitCount')) || 0;
-    localStorage.setItem('visitCount', String(current + 1));
-  }
+  protected currentDate = new Date();
 
-  numbers = new Collection<number>([10, 20, 30]);
+  protected count = 0;
 
-  tours = new Collection<Tour>([
+  protected showCounter = false;
+
+  protected liveText = '';
+
+  protected isLoading = true;
+
+  private readonly numbers = new Collection<number>([10, 20, 30]);
+
+  private readonly tours = new Collection<Tour>([
     { name: 'Tour Almaty', price: 100 },
     { name: 'Tour Baku', price: 200 },
     { name: 'Tour Istanbul', price: 300 },
@@ -45,9 +71,38 @@ export class AppComponent {
     this.saveLastVisit();
     this.saveVisitCount();
     this.testCollections();
+    this.startTimer();
+    this.startLoading();
   }
 
-  testCollections(): void {
+  protected increment(): void {
+    this.count++;
+  }
+
+  protected decrement(): void {
+    if (this.count > 0) {
+      this.count--;
+    }
+  }
+
+  protected toggleView(): void {
+    this.showCounter = !this.showCounter;
+  }
+
+  private isPrimaryColor(color: Color): boolean {
+    return color === Color.Red || color === Color.Blue || color === Color.Green;
+  }
+
+  private saveLastVisit(): void {
+    localStorage.setItem('lastVisit', new Date().toISOString());
+  }
+
+  private saveVisitCount(): void {
+    const current = Number(localStorage.getItem('visitCount')) || 0;
+    localStorage.setItem('visitCount', String(current + 1));
+  }
+
+  private testCollections(): void {
     console.log(this.numbers.getAll());
     console.log(this.numbers.get(1));
     this.numbers.replace(1, 25);
@@ -60,7 +115,16 @@ export class AppComponent {
     console.log(this.tours.remove(0));
     console.log(this.tours.clear());
   }
+
+  private startTimer(): void {
+    setInterval(() => {
+      this.currentDate = new Date();
+    }, 1000);
+  }
+
+  private startLoading(): void {
+    setTimeout(() => {
+      this.isLoading = false;
+    }, 2000);
+  }
 }
-
-
-
