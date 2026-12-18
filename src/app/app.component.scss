@@ -1,18 +1,41 @@
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white-color);
+
+  &__icon {
+    animation: spin 1s linear infinite;
+  }
+}
+
 .header {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
-  height: 120px;
+  height: 156px;
   background: var(--header-bg);
   color: var(--white-color);
+  min-width: 1260px;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 100%;
+    height: 108px;
   }
 
   &__logo {
@@ -25,15 +48,14 @@
     width: 138px;
   }
 
-  &logo__img {
+  &__logo-image {
     width: 138px;
     height: auto;
   }
 
   &__logo-text {
-    font-size: 14px;
-    letter-spacing: 0.6em;
-    margin-right: -0.4em;
+    letter-spacing: 0.5em;
+    margin-right: -0.5em;
     text-transform: uppercase;
   }
 
@@ -46,11 +68,10 @@
   &__link {
     color: var(--white-color);
     text-decoration: none;
-    font-size: 16px;
-  }
 
-  &:hover {
-    opacity: 0.7;
+    &:hover {
+      opacity: 0.7;
+    }
   }
 
   &__button {
@@ -61,8 +82,56 @@
     border-radius: 4px;
     background: var(--white-color);
     color: var(--green-color);
-    font-size: 14px;
-    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__actions {
+    position: relative;
+  }
+
+  &__date {
+    margin: 0;
+  }
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__counter-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--white-color);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__counter-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__switch {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  &__toggle {
+    height: 44px;
+    width: 157px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: var(--white-color);
+    color: var(--green-color);
     cursor: pointer;
   }
 }
@@ -71,7 +140,6 @@
   display: flex;
   align-items: flex-end;
   height: 985px;
-  padding-bottom: 82px;
   background: url('/images/bg-main.png') center / cover no-repeat;
   color: var(--white-color);
 
@@ -102,46 +170,82 @@
     width: 270px;
   }
 
-   &__control {
+  &__control {
     display: flex;
+    width: 100%;
     align-items: center;
     justify-content: space-between;
+    box-sizing: border-box;
     height: 52px;
     padding: 0 16px;
     border: 1px solid var(--white-color);
     border-radius: 8px;
     background: transparent;
     color: var(--white-color);
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
+  }
+
+  &__control--select {
+    appearance: none;
+    background-image: url('/images/arrow.svg');
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding: 0 48px 0 16px;
   }
 
   &__hint {
     padding-left: 8px;
-    font-size: 12px;
   }
 
   &__calendar {
-  position: relative;
-  width: 18px;
-  height: 18px;
-}
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
 
-&__calendar-body,
-&__calendar-top {
-  position: absolute;
-  left: 0;
-  display: block;
-}
+  &__calendar-body,
+  &__calendar-top {
+    position: absolute;
+    left: 0;
+    display: block;
+  }
 
-&__calendar-body {
-  top: 0;
-}
+  &__calendar-body {
+    top: 0;
+  }
 
-&__calendar-top {
-  top: 0;  // подбери по макету
-}
+  &__calendar-top {
+    top: 0;
+  }
+
+  &__date {
+    position: relative;
+  }
+
+  &__control--date::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__control--empty {
+    color: transparent;
+  }
+
+  &__placeholder {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
 
   &__button {
     width: 213px;
@@ -150,12 +254,258 @@
     border-radius: 4px;
     background: var(--green-color);
     color: var(--white-color);
-    font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
+  }
+
+  &__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 
+.live-input {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  margin: 15px 0;
 
+  &__field {
+    width: 270px;
+    height: 52px;
+    box-sizing: border-box;
+    padding: 0 48px 0 16px;
+    border: 1px solid var(--white-color);
+    outline: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--white-color);
+    background-image: url('/images/live-input-arrow-icon.svg');
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
 
+  &__field::placeholder {
+    color: var(--white-color);
+  }
 
+  &__text {
+    color: var(--white-color);
+  }
+}
+
+.about-trip {
+  padding: 100px 0;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+  }
+
+  &__label {
+    color: var(--yellow-color);
+    margin: 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    width: 580px;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title,
+  &__description {
+    margin: 0;
+  }
+
+  &__button {
+    width: 200px;
+    height: 52px;
+    border: none;
+    border-radius: 4px;
+    background: var(--green-color);
+    color: var(--white-color);
+    cursor: pointer;
+  }
+
+  &__play {
+    position: absolute;
+    top: 301px;
+    left: 280px;
+    width: 50px;
+    height: 50px;
+  }
+
+  &__play-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 50px;
+  }
+
+  &__play-triangle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    transform: translate(-50%, -50%);
+  }
+
+  &__images {
+    position: relative;
+    width: 480px;
+    height: 526px;
+  }
+
+  &__image-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 350px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+
+  &__image-front {
+    position: absolute;
+    top: 126px;
+    left: 130px;
+    width: 350px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 24px;
+  }
+}
+
+.programs {
+  background-color: #f3f5f4;
+  padding: 100px 0;
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 580px;
+  }
+
+  &__label {
+    color: var(--yellow-color);
+    margin: 0;
+  }
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__title,
+  &__description {
+    margin: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: transform 0.3s;
+  }
+
+  &__item:hover {
+    transform: scale(1.05);
+  }
+
+  &__item-icon {
+    position: relative;
+    width: 50px;
+    height: 50px;
+  }
+
+  &__item-icon-bg {
+    width: 50px;
+    height: 50px;
+  }
+
+  &__item-icon-image {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__item-title,
+  &__item-description {
+    margin: 0;
+  }
+
+  &__item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__button {
+    width: 236px;
+    height: 52px;
+    border: none;
+    border-radius: 4px;
+    background: var(--green-color);
+    color: var(--white-color);
+    cursor: pointer;
+  }
+
+  &__images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 510px;
+  }
+
+  &__image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  &__image--top-left {
+    border-radius: 0 50px 0 50px;
+  }
+
+  &__image--top-right {
+    border-radius: 50px 0 50px 0;
+  }
+
+  &__image--bottom-left {
+    border-radius: 50px 0 50px 0;
+  }
+
+  &__image--bottom-right {
+    border-radius: 0 50px 0 50px;
+  }
+}

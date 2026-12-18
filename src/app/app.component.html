@@ -1,59 +1,210 @@
-<header class="header">
-  <div class="container header__inner">
-    <a href="#" class="header__logo">
-      <img src="images/logo.png" alt="Логотип" class="header__logo-image" />
-      <span class="header__logo-text">{{ companyName }}</span>
-    </a>
-
-    <nav class="header__nav">
-      <a href="#" class="header__link">Главная</a>
-      <a href="#" class="header__link">Про гида</a>
-      <a href="#" class="header__link">Программа тура</a>
-      <a href="#" class="header__link">Стоимость</a>
-      <a href="#" class="header__link">Блог</a>
-      <a href="#" class="header__link">Контакты</a>
-    </nav>
-
-    <button type="button" class="header__button">Консультация</button>
+@if (isLoading) {
+  <div class="loader">
+    <img class="loader__icon" src="images/live-input-loading-icon.svg" alt="Загрузка" />
   </div>
-</header>
+} @else {
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <img src="images/logo.png" alt="Логотип" class="header__logo-image" />
+        <span class="header__logo-text f-16 fw-700">{{ companyName }}</span>
+      </a>
 
-<section class="hero">
-  <div class="container">
-    <h1 class="hero__title">
-      Насладись прогулкой в горах<br />
-      с командой единомышленников
-    </h1>
+      <nav class="header__nav">
+        <a href="#" class="header__link f-18 fw-600">Главная</a>
+        <a href="#" class="header__link f-18 fw-600">Про гида</a>
+        <a href="#" class="header__link f-18 fw-600">Программа тура</a>
+        <a href="#" class="header__link f-18 fw-600">Стоимость</a>
+        <a href="#" class="header__link f-18 fw-600">Блог</a>
+        <a href="#" class="header__link f-18 fw-600">Контакты</a>
+      </nav>
 
-    <div class="search">
-      <div class="search__field">
-        <button type="button" class="search__control">
-          <span>Локация для тура</span>
-          <img src="images/arrow.svg" alt="" class="search__arrow" />
-        </button>
-        <span class="search__hint">выберите из списка</span>
+      <div class="header__actions">
+        <button type="button" class="header__button f-16 fw-600">Консультация</button>
+
+        <div class="header__switch">
+          @if (showCounter) {
+            <div class="header__counter f-18 fw-600">
+              <button type="button" class="header__counter-button" (click)="increment()">+</button>
+              <span>{{ count }}</span>
+              <button
+                type="button"
+                class="header__counter-button"
+                (click)="decrement()"
+                [disabled]="count === 0"
+              >
+                -
+              </button>
+            </div>
+          } @else {
+            <p class="header__date f-18 fw-600">{{ currentDate | date: 'dd.MM.yyyy H:mm:ss' }}</p>
+          }
+
+          <button type="button" class="header__toggle f-16 fw-600" (click)="toggleView()">
+            {{ showCounter ? 'Показать дату' : 'Показать кликер' }}
+          </button>
+        </div>
       </div>
-
-      <div class="search__field">
-        <button type="button" class="search__control">
-          <span>Дата похода</span>
-          <span class="search__calendar">
-            <img src="images/calendar.svg" alt="" class="search__calendar-body" />
-            <img src="images/calendar-2.svg" alt="" class="search__calendar-top" />
-          </span>
-        </button>
-        <span class="search__hint">укажите дату</span>
-      </div>
-
-      <div class="search__field">
-        <button type="button" class="search__control">
-          <span>Участники</span>
-          <img src="images/arrow.svg" alt="" class="search__arrow" />
-        </button>
-        <span class="search__hint">выберите из списка</span>
-      </div>
-
-      <button type="button" class="search__button">Найти программу</button>
     </div>
-  </div>
-</section>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__title">
+        Насладись прогулкой в горах<br />
+        с командой единомышленников
+      </h1>
+
+      <div class="search">
+        <div class="search__field">
+          <select
+            class="search__control search__control--select f-16 fw-700"
+            [(ngModel)]="selectedLocation"
+          >
+            <option value="" disabled>Локация для тура</option>
+            <option value="Almaty">Алматы</option>
+            <option value="Baku">Баку</option>
+            <option value="Istanbul">Стамбул</option>
+          </select>
+          <span class="search__hint f-14 fw-400">выберите из списка</span>
+        </div>
+
+        <div class="search__field">
+          <div class="search__date">
+            <input
+              type="date"
+              class="search__control search__control--date f-16 fw-700"
+              [class.search__control--empty]="!selectedDate"
+              [(ngModel)]="selectedDate"
+            />
+            @if (!selectedDate) {
+              <span class="search__placeholder f-16 fw-700">Дата похода</span>
+            }
+            <span class="search__calendar">
+              <img src="images/calendar.svg" alt="" class="search__calendar-body" />
+              <img src="images/calendar-2.svg" alt="" class="search__calendar-top" />
+            </span>
+          </div>
+          <span class="search__hint f-14 fw-400">укажите дату</span>
+        </div>
+
+        <div class="search__field">
+          <select
+            class="search__control search__control--select f-16 fw-700"
+            [(ngModel)]="selectedParticipants"
+          >
+            <option value="" disabled>Участники</option>
+            <option value="2">2 человека</option>
+            <option value="3">3 человека</option>
+            <option value="4">4 человека</option>
+            <option value="5">5 человек</option>
+            <option value="6">6 человек</option>
+          </select>
+          <span class="search__hint f-14 fw-400">выберите из списка</span>
+        </div>
+
+        <button
+          type="button"
+          class="search__button f-16 fw-600"
+          [disabled]="!selectedLocation || !selectedDate || !selectedParticipants"
+        >
+          Найти программу
+        </button>
+      </div>
+
+      <div class="live-input">
+        <input
+          type="text"
+          class="live-input__field f-16 fw-700"
+          placeholder="Живой инпут"
+          [(ngModel)]="liveText"
+        />
+        <span class="live-input__text f-16 fw-700">{{ liveText }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-trip">
+    <div class="container about-trip__inner">
+      <div class="about-trip__images">
+        <img src="images/about-mountains.png" alt="Горные массивы" class="about-trip__image-back" />
+        <img src="images/about-house.png" alt="Домик в горах" class="about-trip__image-front" />
+        <span class="about-trip__play">
+          <img src="images/about-circle-icon.svg" alt="" class="about-trip__play-circle" />
+          <img src="images/about-triangle-icon.svg" alt="" class="about-trip__play-triangle" />
+        </span>
+      </div>
+
+      <div class="about-trip__content">
+        <div class="about-trip__heading">
+          <p class="about-trip__label f-24 fw-400">о нашем походе</p>
+          <h2 class="about-trip__title f-32 fw-800">
+            Исследуйте все горные массивы мира вместе с нами
+          </h2>
+        </div>
+        <p class="about-trip__description f-18 fw-400">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+          Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его
+          поисками в классической латинской литературе.
+        </p>
+
+        <button type="button" class="about-trip__button f-16 fw-600">Программа тура</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="programs">
+    <div class="container programs__inner">
+      <div class="programs__content">
+        <div class="programs__heading">
+          <p class="programs__label f-24 fw-400">наше предложение</p>
+          <h2 class="programs__title f-32 fw-800">Лучшие программы для тебя</h2>
+        </div>
+
+        <p class="programs__description f-18 fw-400">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </p>
+
+        <div class="programs__list">
+          @for (item of advantages; track item.title) {
+            <div class="programs__item">
+              <div class="programs__item-icon">
+                <img [src]="item.iconBg" alt="" class="programs__item-icon-bg" />
+                <img [src]="item.icon" alt="" class="programs__item-icon-image" />
+              </div>
+              <div class="programs__item-text">
+                <h3 class="programs__item-title f-18 fw-700">{{ item.title }}</h3>
+                <p class="programs__item-description f-14 fw-400">{{ item.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+        <button type="button" class="programs__button f-16 fw-600">Стоимость программ</button>
+      </div>
+      <div class="programs__images">
+        <img
+          src="images/programs-image-top-left.png"
+          alt=""
+          class="programs__image programs__image--top-left"
+        />
+        <img
+          src="images/programs-image-top-right.png"
+          alt=""
+          class="programs__image programs__image--top-right"
+        />
+        <img
+          src="images/programs-image-bottom-left.png"
+          alt=""
+          class="programs__image programs__image--bottom-left"
+        />
+        <img
+          src="images/programs-image-bottom-right.png"
+          alt=""
+          class="programs__image programs__image--bottom-right"
+        />
+      </div>
+    </div>
+  </section>
+}
