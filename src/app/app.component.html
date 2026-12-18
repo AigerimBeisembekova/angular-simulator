@@ -1,1 +1,59 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="header__logo">
+      <img src="images/logo.png" alt="Логотип" class="header__logo-image" />
+      <span class="header__logo-text">{{ companyName }}</span>
+    </a>
+
+    <nav class="header__nav">
+      <a href="#" class="header__link">Главная</a>
+      <a href="#" class="header__link">Про гида</a>
+      <a href="#" class="header__link">Программа тура</a>
+      <a href="#" class="header__link">Стоимость</a>
+      <a href="#" class="header__link">Блог</a>
+      <a href="#" class="header__link">Контакты</a>
+    </nav>
+
+    <button type="button" class="header__button">Консультация</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">
+      Насладись прогулкой в горах<br />
+      с командой единомышленников
+    </h1>
+
+    <div class="search">
+      <div class="search__field">
+        <button type="button" class="search__control">
+          <span>Локация для тура</span>
+          <img src="images/arrow.svg" alt="" class="search__arrow" />
+        </button>
+        <span class="search__hint">выберите из списка</span>
+      </div>
+
+      <div class="search__field">
+        <button type="button" class="search__control">
+          <span>Дата похода</span>
+          <span class="search__calendar">
+            <img src="images/calendar.svg" alt="" class="search__calendar-body" />
+            <img src="images/calendar-2.svg" alt="" class="search__calendar-top" />
+          </span>
+        </button>
+        <span class="search__hint">укажите дату</span>
+      </div>
+
+      <div class="search__field">
+        <button type="button" class="search__control">
+          <span>Участники</span>
+          <img src="images/arrow.svg" alt="" class="search__arrow" />
+        </button>
+        <span class="search__hint">выберите из списка</span>
+      </div>
+
+      <button type="button" class="search__button">Найти программу</button>
+    </div>
+  </div>
+</section>
