@@ -9,5 +9,5 @@ export enum Color {
   Brown = 'brown',
   Gray = 'gray',
   Black = 'black',
-  White = 'white'
+  White = 'white',
 }
