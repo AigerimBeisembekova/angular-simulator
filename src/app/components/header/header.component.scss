@@ -1,0 +1,120 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 156px;
+  background: var(--header-bg);
+  color: var(--white-color);
+  min-width: 1260px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 108px;
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--white-color);
+    text-decoration: none;
+    width: 138px;
+  }
+
+  &__logo-image {
+    width: 138px;
+    height: auto;
+  }
+
+  &__logo-text {
+    letter-spacing: 0.5em;
+    margin-right: -0.5em;
+    text-transform: uppercase;
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    width: 625px;
+  }
+
+  &__link {
+    color: var(--white-color);
+    text-decoration: none;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  &__link--active {
+    text-decoration: underline;
+    color: blue;
+  }
+
+  &__button {
+    width: 158px;
+    height: 44px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    background: var(--white-color);
+    color: var(--green-color);
+    cursor: pointer;
+  }
+
+  &__actions {
+    position: relative;
+  }
+
+  &__date {
+    margin: 0;
+  }
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__counter-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--white-color);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  &__counter-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__switch {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    white-space: nowrap;
+  }
+
+  &__toggle {
+    height: 44px;
+    width: 157px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: var(--white-color);
+    color: var(--green-color);
+    cursor: pointer;
+  }
+}

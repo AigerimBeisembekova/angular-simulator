@@ -1,0 +1,36 @@
+<ng-template #messageTemplate let-message>
+  <div class="message">
+    <img class="message__icon" src="images/messages-icon.svg" alt="" width="40" height="40" />
+    <div class="message__content">
+      <p class="message__title f-16 fw-700">
+        @switch (message.type) {
+          @case (MessageType.Success) {
+            Success
+          }
+          @case (MessageType.Info) {
+            Info
+          }
+          @case (MessageType.Warn) {
+            Warn
+          }
+          @case (MessageType.Error) {
+            Error
+          }
+        }
+      </p>
+      <p class="message__text f-14 fw-400">{{ message.text }}</p>
+    </div>
+    <button type="button" class="message__close" (click)="messageService.closeMessage(message.id)">
+      <img class="message__close-icon" src="images/message-close-icon.svg" alt="" />
+    </button>
+  </div>
+</ng-template>
+
+<div class="messages">
+  @for (item of messageService.messageArray; track item.id) {
+    <ng-container
+      [ngTemplateOutlet]="messageTemplate"
+      [ngTemplateOutletContext]="{ $implicit: item }"
+    />
+  }
+</div>
