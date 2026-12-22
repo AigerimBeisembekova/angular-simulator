@@ -1,0 +1,47 @@
+<header class="header">
+  <div class="container header__inner">
+    <a href="#" class="header__logo">
+      <img src="images/logo.png" alt="Логотип" class="header__logo-image" />
+      <span class="header__logo-text f-16 fw-700">{{ companyName }}</span>
+    </a>
+
+    <nav class="header__nav">
+      @for (item of navObjects; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="header__link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="header__link f-18 fw-600"
+          >{{ item.title }}</a
+        >
+      }
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="header__button f-16 fw-600">Консультация</button>
+
+      <div class="header__switch">
+        @if (showCounter) {
+          <div class="header__counter f-18 fw-600">
+            <button type="button" class="header__counter-button" (click)="increment()">+</button>
+            <span>{{ count }}</span>
+            <button
+              type="button"
+              class="header__counter-button"
+              (click)="decrement()"
+              [disabled]="count === 0"
+            >
+              -
+            </button>
+          </div>
+        } @else {
+          <p class="header__date f-18 fw-600">{{ currentDate | date: 'dd.MM.yyyy H:mm:ss' }}</p>
+        }
+
+        <button type="button" class="header__toggle f-16 fw-600" (click)="toggleView()">
+          {{ showCounter ? 'Показать дату' : 'Показать кликер' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

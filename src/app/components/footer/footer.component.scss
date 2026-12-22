@@ -1,0 +1,157 @@
+.footer-subscribe {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -98px;
+
+  &__inner {
+    display: flex;
+    gap: 64px;
+    padding: 40px 100px;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  &__heading {
+    width: 380px;
+  }
+
+  &__heading-label {
+    margin: 0;
+    color: var(--yellow-color);
+  }
+
+  &__heading-title {
+    margin: 0;
+  }
+
+  &__form {
+    width: 536px;
+  }
+
+  &__input-label {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  &__row {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__input {
+    width: 280px;
+    height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 4px;
+    background: #f1f3f2;
+  }
+
+  &__button {
+    width: 240px;
+    height: 44px;
+    border: none;
+    border-radius: 4px;
+    background: var(--green-color);
+    color: var(--white-color);
+    cursor: pointer;
+  }
+
+  &__description {
+    margin: 12px 0 0;
+  }
+}
+
+.footer-main {
+  padding: 162px 0 60px;
+  background: var(--green-color);
+  color: var(--white-color);
+
+  &__inner {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__company {
+    width: 480px;
+  }
+
+  &__services {
+    width: 280px;
+  }
+
+  &__important {
+    width: 280px;
+    margin-left: 100px;
+  }
+
+  &__company-title,
+  &__services-title,
+  &__important-title {
+    margin: 0 0 24px;
+  }
+
+  &__company-description {
+    margin: 0 0 56px;
+  }
+
+  &__company-contacts {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  &__company-email,
+  &__company-phone {
+    color: var(--white-color);
+  }
+
+  &__social {
+    display: flex;
+  }
+
+  &__company-social-media {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__services-list,
+  &__important-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__services-item,
+  &__important-item {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 16px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 0;
+      width: 6px;
+      height: 10px;
+      background: url('/images/footer-arrow-icon.svg') no-repeat center / contain;
+    }
+  }
+
+  &__link {
+    color: var(--white-color);
+    text-decoration: none;
+  }
+}
+
+.footer-bottom {
+  background: #18121e;
+  color: var(--white-color);
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+  }
+}
