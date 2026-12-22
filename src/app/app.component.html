@@ -1,44 +1,40 @@
-@if (isLoading) {
-  <div class="loader">
-    <img class="loader__icon" src="images/live-input-loading-icon.svg" alt="Загрузка" />
-  </div>
-} @else {
-  <app-header></app-header>
+<app-header></app-header>
 
-  <router-outlet></router-outlet>
+<router-outlet></router-outlet>
 
-  <div class="message-buttons">
-    <button
-      type="button"
-      class="message-buttons__button"
-      (click)="messageService.showSuccess('Message Content')"
-    >
-      Success
-    </button>
-    <button
-      type="button"
-      class="message-buttons__button"
-      (click)="messageService.showInfo('Message Content')"
-    >
-      Info
-    </button>
-    <button
-      type="button"
-      class="message-buttons__button"
-      (click)="messageService.showWarn('Message Content')"
-    >
-      Warn
-    </button>
-    <button
-      type="button"
-      class="message-buttons__button"
-      (click)="messageService.showError('Message Content')"
-    >
-      Error
-    </button>
-  </div>
+<div class="message-buttons">
+  <button
+    type="button"
+    class="message-buttons__button"
+    (click)="messageService.showSuccess('Message Content')"
+  >
+    Success
+  </button>
+  <button
+    type="button"
+    class="message-buttons__button"
+    (click)="messageService.showInfo('Message Content')"
+  >
+    Info
+  </button>
+  <button
+    type="button"
+    class="message-buttons__button"
+    (click)="messageService.showWarn('Message Content')"
+  >
+    Warn
+  </button>
+  <button
+    type="button"
+    class="message-buttons__button"
+    (click)="messageService.showError('Message Content')"
+  >
+    Error
+  </button>
+</div>
 
-  <app-message></app-message>
+<app-message></app-message>
 
-  <app-footer></app-footer>
-}
+<app-loader></app-loader>
+
+<app-footer></app-footer>

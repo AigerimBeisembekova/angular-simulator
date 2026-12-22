@@ -8,6 +8,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { MessageComponent } from './components/message/message.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { MessageService } from './services/message.service';
+import { LoaderComponent } from './components/loader/loader.component';
 
 interface Tour {
   name: string;
@@ -16,13 +17,11 @@ interface Tour {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, MessageComponent, FooterComponent],
+  imports: [RouterOutlet, HeaderComponent, MessageComponent, FooterComponent, LoaderComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  protected isLoading = true;
-
   private readonly numbers = new Collection<number>([10, 20, 30]);
 
   private readonly tours = new Collection<Tour>([
@@ -32,15 +31,14 @@ export class AppComponent {
   ]);
 
   constructor(
-    private readonly storageService: StorageService,
     protected readonly messageService: MessageService,
+    private readonly storageService: StorageService,
   ) {
     console.log(this.isPrimaryColor(Color.Red));
     console.log(this.isPrimaryColor(Color.Yellow));
     this.saveLastVisit();
     this.saveVisitCount();
     this.testCollections();
-    this.startLoading();
   }
 
   private isPrimaryColor(color: Color): boolean {
@@ -68,11 +66,5 @@ export class AppComponent {
     console.log(this.tours.replace(1, { name: 'Tour Tokyo', price: 400 }));
     console.log(this.tours.remove(0));
     console.log(this.tours.clear());
-  }
-
-  private startLoading(): void {
-    setTimeout(() => {
-      this.isLoading = false;
-    }, 2000);
   }
 }

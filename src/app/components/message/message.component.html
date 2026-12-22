@@ -27,7 +27,7 @@
 </ng-template>
 
 <div class="messages">
-  @for (item of messageService.messageArray; track item.id) {
+  @for (item of (messageService.message$ | async); track item.id) {
     <ng-container
       [ngTemplateOutlet]="messageTemplate"
       [ngTemplateOutletContext]="{ $implicit: item }"

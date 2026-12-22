@@ -5,6 +5,10 @@ body {
   margin: 0;
   font-family: 'Nunito Sans', sans-serif;
   min-width: 1260px;
+
+  &:has(.loader) {
+    overflow: hidden;
+  }
 }
 
 button,
@@ -22,21 +26,67 @@ select {
 }
 
 :root {
-  --white-color: #FDFDFD;
+  --white-color: #fdfdfd;
   --black-color: #000;
-  --green-color: #1A3E3E;
-  --yellow-color: #F2BE22;
+  --green-color: #1a3e3e;
+  --yellow-color: #f2be22;
   --header-bg: rgba(24, 18, 30, 0.5);
   --panel-bg: rgba(255, 255, 255, 0.2);
 }
 
-.f-14 { font-size: 14px; line-height: 20px; }
-.f-16 { font-size: 16px; line-height: 20px; }
-.f-18 { font-size: 18px; line-height: 20px; }
-.f-20 { font-size: 20px; line-height: 20px; }
-.f-24 { font-size: 24px; line-height: 20px; }
-.f-32 { font-size: 32px; line-height: 120%; }
+.f-12 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.f-14 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.f-15 {
+  font-size: 15px;
+  line-height: 20px;
+}
+.f-16 {
+  font-size: 16px;
+  line-height: 20px;
+}
+.f-18 {
+  font-size: 18px;
+  line-height: 20px;
+}
+.f-20 {
+  font-size: 20px;
+  line-height: 20px;
+}
+.f-24 {
+  font-size: 24px;
+  line-height: 20px;
+}
+.f-26 {
+  font-size: 26px;
+  line-height: 120%;
+}
+.f-32 {
+  font-size: 32px;
+  line-height: 120%;
+}
+.f-48 {
+  font-size: 48px;
+  line-height: 30px;
+}
 
-.fw-400 { font-weight: 400; }
-.fw-700 { font-weight: 700; }
-.fw-800 { font-weight: 800; }
+.fw-300 {
+  font-weight: 300;
+}
+.fw-400 {
+  font-weight: 400;
+}
+.fw-600 {
+  font-weight: 600;
+}
+.fw-700 {
+  font-weight: 700;
+}
+.fw-800 {
+  font-weight: 800;
+}
