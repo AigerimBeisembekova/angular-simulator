@@ -1,0 +1,75 @@
+<div class="user-card">
+  <div class="user-card__heading">
+    <h2 class="user-card__name f-26 fw-800">{{ user.name }}</h2>
+    <p class="user-card__username f-14 fw-700">&#64;{{ user.username }}</p>
+  </div>
+  <div class="user-card__section">
+    <h3 class="user-card__section-title f-14 fw-800">Контакты</h3>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Эл. почта:</span>
+      <span class="user-card__value user-card__value--accent f-14 fw-700">{{ user.email }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Телефон:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.phone }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Веб-сайт:</span>
+      <span class="user-card__value user-card__value--accent f-14 fw-700">{{
+        user.website || 'Неизвестно'
+      }}</span>
+    </div>
+  </div>
+
+  <div class="user-card__section">
+    <h3 class="user-card__section-title f-14 fw-800">Адрес проживания</h3>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Город:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.address.city }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Улица:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.address.street }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Офис:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.address.suite || 'Неизвестно' }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Индекс:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.address.zipcode }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Координаты:</span>
+      <div class="user-card__badges">
+        <span class="user-card__value user-card__value--badge f-14 fw-700">{{
+          user.address.geo.lat
+        }}</span>
+        <span class="user-card__value user-card__value--badge f-14 fw-700">{{
+          user.address.geo.lng
+        }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="user-card__section">
+    <h3 class="user-card__section-title f-14 fw-800">Место работы</h3>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Компания:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.company.name }}</span>
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Миссия:</span>
+      <span class="user-card__value user-card__value--italic f-14 fw-400"
+        >«{{ user.company.catchPhrase || 'Неизвестно' }}»</span
+      >
+    </div>
+    <div class="user-card__row">
+      <span class="user-card__label f-14 fw-400">Специализация:</span>
+      <span class="user-card__value f-14 fw-700">{{ user.company.bs || 'Неизвестно' }}</span>
+    </div>
+  </div>
+  <button type="button" class="user-card__delete f-14 fw-700" (click)="onDelete()">
+    Удалить пользователя
+  </button>
+</div>

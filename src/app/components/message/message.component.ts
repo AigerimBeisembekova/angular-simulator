@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MessageType } from '../../../enums/message.enum';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { MessageService } from '../../services/message.service';
@@ -10,7 +10,7 @@ import { MessageService } from '../../services/message.service';
   styleUrl: './message.component.scss',
 })
 export class MessageComponent {
-  protected readonly MessageType = MessageType;
+  protected readonly messageService = inject(MessageService);
 
-  constructor(protected readonly messageService: MessageService) {}
+  protected readonly MessageType = MessageType;
 }
