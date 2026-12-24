@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { IUser } from '../interfaces/user.interface';
 
@@ -7,9 +7,9 @@ import { IUser } from '../interfaces/user.interface';
   providedIn: 'root',
 })
 export class UserApiService {
-  private readonly url = 'https://jsonplaceholder.typicode.com/users';
+  private readonly http = inject(HttpClient);
 
-  constructor(private readonly http: HttpClient) {}
+  private readonly url = 'https://jsonplaceholder.typicode.com/users';
 
   public getUsers(): Observable<IUser[]> {
     return this.http.get<IUser[]>(this.url);

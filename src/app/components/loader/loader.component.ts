@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LoaderService } from '../../services/loader.service';
 
 @Component({
@@ -9,5 +9,5 @@ import { LoaderService } from '../../services/loader.service';
   styleUrl: './loader.component.scss',
 })
 export class LoaderComponent {
-  constructor(protected readonly loaderService: LoaderService) {}
+  protected readonly loaderService = inject(LoaderService);
 }
