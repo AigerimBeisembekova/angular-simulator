@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import './training';
 import { Color } from '../enums/color.enum';
 import { Collection } from './collection';
@@ -22,6 +22,9 @@ interface Tour {
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+  protected readonly messageService = inject(MessageService);
+  private readonly storageService = inject(StorageService);
+
   private readonly numbers = new Collection<number>([10, 20, 30]);
 
   private readonly tours = new Collection<Tour>([
@@ -30,10 +33,7 @@ export class AppComponent {
     { name: 'Tour Istanbul', price: 300 },
   ]);
 
-  constructor(
-    protected readonly messageService: MessageService,
-    private readonly storageService: StorageService,
-  ) {
+  constructor() {
     console.log(this.isPrimaryColor(Color.Red));
     console.log(this.isPrimaryColor(Color.Yellow));
     this.saveLastVisit();

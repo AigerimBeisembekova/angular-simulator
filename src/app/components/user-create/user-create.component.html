@@ -1,0 +1,200 @@
+<form class="user-create" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="user-create__personal">
+    <div class="user-create__field">
+      <label for="user-name">name</label>
+      <input id="user-name" type="text" formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <span class="user-create__error">
+          @if (form.controls.name.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.name.hasError('minlength')) {
+            Минимум 2 символа
+          } @else if (form.controls.name.hasError('maxlength')) {
+            Максимум 100 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="username">username</label>
+      <input id="username" type="text" formControlName="username" />
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <span class="user-create__error">
+          @if (form.controls.username.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.username.hasError('minlength')) {
+            Минимум 3 символа
+          } @else if (form.controls.username.hasError('maxlength')) {
+            Максимум 30 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="email">email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span class="user-create__error">
+          @if (form.controls.email.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.email.hasError('email')) {
+            Неверный формат почты
+          } @else if (form.controls.email.hasError('maxlength')) {
+            Максимум 100 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="phone">phone</label>
+      <input id="phone" type="text" formControlName="phone" />
+      @if (form.controls.phone.touched && form.controls.phone.invalid) {
+        <span class="user-create__error">
+          @if (form.controls.phone.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.phone.hasError('minlength')) {
+            Минимум 10 символов
+          } @else if (form.controls.phone.hasError('maxlength')) {
+            Максимум 25 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="website">website</label>
+      <input id="website" type="text" formControlName="website" />
+      @if (form.controls.website.touched && form.controls.website.invalid) {
+        <span class="user-create__error">Максимум 100 символов</span>
+      }
+    </div>
+  </div>
+
+  <div class="user-create__address" formGroupName="address">
+    <div class="user-create__field">
+      <label for="city">city</label>
+      <input id="city" type="text" formControlName="city" />
+      @if (
+        form.controls.address.controls.city.touched && form.controls.address.controls.city.invalid
+      ) {
+        <span class="user-create__error">
+          @if (form.controls.address.controls.city.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.address.controls.city.hasError('maxlength')) {
+            Максимум 50 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="street">street</label>
+      <input id="street" type="text" formControlName="street" />
+      @if (
+        form.controls.address.controls.street.touched &&
+        form.controls.address.controls.street.invalid
+      ) {
+        <span class="user-create__error">
+          @if (form.controls.address.controls.street.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.address.controls.street.hasError('maxlength')) {
+            Максимум 100 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="suite">suite</label>
+      <input id="suite" type="text" formControlName="suite" />
+      @if (
+        form.controls.address.controls.suite.touched && form.controls.address.controls.suite.invalid
+      ) {
+        <span class="user-create__error">Максимум 50 символов</span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="zipcode">zipcode</label>
+      <input id="zipcode" type="text" formControlName="zipcode" />
+      @if (
+        form.controls.address.controls.zipcode.touched &&
+        form.controls.address.controls.zipcode.invalid
+      ) {
+        <span class="user-create__error">
+          @if (form.controls.address.controls.zipcode.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.address.controls.zipcode.hasError('minlength')) {
+            Минимум 5 символов
+          } @else if (form.controls.address.controls.zipcode.hasError('maxlength')) {
+            Максимум 10 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__address-geo" formGroupName="geo">
+      <div class="user-create__field">
+        <label for="lat">lat</label>
+        <input id="lat" type="text" formControlName="lat" />
+        @if (
+          form.controls.address.controls.geo.controls.lat.touched &&
+          form.controls.address.controls.geo.controls.lat.invalid
+        ) {
+          <span class="user-create__error">Обязательное поле</span>
+        }
+      </div>
+      <div class="user-create__field">
+        <label for="lng">lng</label>
+        <input id="lng" type="text" formControlName="lng" />
+        @if (
+          form.controls.address.controls.geo.controls.lng.touched &&
+          form.controls.address.controls.geo.controls.lng.invalid
+        ) {
+          <span class="user-create__error">Обязательное поле</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="user-create__company" formGroupName="company">
+    <div class="user-create__field">
+      <label for="company-name">name</label>
+      <input id="company-name" type="text" formControlName="name" />
+      @if (
+        form.controls.company.controls.name.touched && form.controls.company.controls.name.invalid
+      ) {
+        <span class="user-create__error">
+          @if (form.controls.company.controls.name.hasError('required')) {
+            Обязательное поле
+          } @else if (form.controls.company.controls.name.hasError('maxlength')) {
+            Максимум 50 символов
+          }
+        </span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="catchPhrase">catchPhrase</label>
+      <input id="catchPhrase" type="text" formControlName="catchPhrase" />
+      @if (
+        form.controls.company.controls.catchPhrase.touched &&
+        form.controls.company.controls.catchPhrase.invalid
+      ) {
+        <span class="user-create__error">Максимум 200 символов</span>
+      }
+    </div>
+    <div class="user-create__field">
+      <label for="bs">bs</label>
+      <input id="bs" type="text" formControlName="bs" />
+      @if (
+        form.controls.company.controls.bs.touched && form.controls.company.controls.bs.invalid
+      ) {
+        <span class="user-create__error">Максимум 100 символов</span>
+      }
+    </div>
+  </div>
+
+  <button
+    id="user-create-button"
+    class="user-create__button f-14 fw-700"
+    type="submit"
+    [disabled]="form.invalid"
+  >
+    Создать пользователя
+  </button>
+</form>
