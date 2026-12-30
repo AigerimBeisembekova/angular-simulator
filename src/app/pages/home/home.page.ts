@@ -1,9 +1,19 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {
+  faStar,
+  faChevronDown,
+  faChevronRight,
+  faPeopleGroup,
+  faShieldHalved,
+  faTag,
+} from '@fortawesome/free-solid-svg-icons';
+import { faCirclePlay, faCalendar } from '@fortawesome/free-regular-svg-icons';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule],
+  imports: [FormsModule, FontAwesomeModule],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -13,24 +23,30 @@ export class HomeComponent {
   protected selectedParticipants = '';
   protected liveText = '';
 
+  faStar = faStar;
+  faCirclePlay = faCirclePlay;
+  faCalendar = faCalendar;
+  faChevronDown = faChevronDown;
+  faChevronRight = faChevronRight;
+  faPeopleGroup = faPeopleGroup;
+  faShieldHalved = faShieldHalved;
+  faTag = faTag;
+
   protected readonly advantages = [
     {
-      icon: 'images/programs-first-icon.svg',
-      iconBg: 'images/programs-first-icon-bg.svg',
+      icon: faPeopleGroup,
       title: 'Опытный гид',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
     },
     {
-      icon: 'images/programs-second-icon.svg',
-      iconBg: 'images/programs-second-icon-bg.svg',
+      icon: faShieldHalved,
       title: 'Безопасный поход',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
     },
     {
-      icon: 'images/programs-third-icon.svg',
-      iconBg: 'images/programs-third-icon-bg.svg',
+      icon: faTag,
       title: 'Лояльные цены',
       description:
         'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',

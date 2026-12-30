@@ -5,6 +5,8 @@ body {
   margin: 0;
   font-family: 'Nunito Sans', sans-serif;
   min-width: 1260px;
+  background: var(--page-bg);
+  color: var(--text-color);
 
   &:has(.loader) {
     overflow: hidden;
@@ -32,6 +34,19 @@ select {
   --yellow-color: #f2be22;
   --header-bg: rgba(24, 18, 30, 0.5);
   --panel-bg: rgba(255, 255, 255, 0.2);
+  --page-bg: #fdfdfd;
+  --text-color: #1a3e3e;
+  --section-bg: #f3f5f4;
+  --card-bg: #fdfdfd;
+  --accent-color: #1a3e3e;
+}
+
+.my-app-dark {
+  --page-bg: #121816;
+  --text-color: #e8efed;
+  --section-bg: #1b2422;
+  --card-bg: #242f2c;
+  --accent-color: #6fd3b0;
 }
 
 .f-12 {

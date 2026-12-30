@@ -18,6 +18,23 @@
     </nav>
 
     <div class="header__actions">
+      <p-selectbutton
+        [options]="themeOptions"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [ngModel]="themeService.theme$ | async"
+        (ngModelChange)="onThemeChange($event)"
+      />
+      <p-toggleswitch
+        class="header__theme-switch"
+        [ngModel]="(themeService.colorMode$ | async) === 'dark'"
+        (ngModelChange)="onColorModeChange($event)"
+      >
+        <ng-template #handle let-checked="checked">
+          <fa-icon [icon]="checked ? faMoon : faSun" class="header__toggle-icon" />
+        </ng-template>
+      </p-toggleswitch>
       <button type="button" class="header__button f-16 fw-600">Консультация</button>
 
       <div class="header__switch">

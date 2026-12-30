@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   gap: 25px;
-  background: var(--white-color);
+  background: var(--card-bg);
   border-top: 4px solid #d4a373;
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
@@ -23,7 +23,7 @@
 
   &__name {
     margin: 0;
-    color: var(--green-color);
+    color: var(--accent-color);
   }
 
   &__username {
@@ -42,7 +42,7 @@
     align-items: center;
     gap: 12px;
     margin: 0;
-    color: var(--green-color);
+    color: var(--accent-color);
     text-transform: uppercase;
     letter-spacing: 1px;
 
@@ -68,7 +68,7 @@
 
   &__value {
     text-align: right;
-    color: var(--green-color);
+    color: var(--text-color);
     min-width: 0;
 
     &--accent {
@@ -85,7 +85,7 @@
 
     &--badge {
       padding: 0.5px 6px;
-      background: #f4f7f5;
+      background: var(--section-bg);
       border: 1px solid #e2e8f0;
       border-radius: 3px;
     }

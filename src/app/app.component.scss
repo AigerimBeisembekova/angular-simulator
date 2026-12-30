@@ -2,12 +2,13 @@
   display: flex;
   gap: 16px;
   padding: 40px 0;
-  background: #fff;
+  background: var(--page-bg);
   justify-content: center;
 
   &__button {
     padding: 10px 24px;
-    color: #000;
+    color: var(--text-color);
+    background: var(--card-bg);
     cursor: pointer;
   }
 }

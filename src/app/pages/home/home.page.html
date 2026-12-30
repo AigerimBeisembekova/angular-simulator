@@ -16,6 +16,7 @@
           <option value="Baku">Баку</option>
           <option value="Istanbul">Стамбул</option>
         </select>
+        <fa-icon [icon]="faChevronDown" class="search__select-icon" />
         <span class="search__hint f-14 fw-400">выберите из списка</span>
       </div>
 
@@ -31,8 +32,7 @@
             <span class="search__placeholder f-16 fw-700">Дата похода</span>
           }
           <span class="search__calendar">
-            <img src="images/calendar.svg" alt="" class="search__calendar-body" />
-            <img src="images/calendar-2.svg" alt="" class="search__calendar-top" />
+            <fa-icon [icon]="faCalendar" class="search__calendar-icon" />
           </span>
         </div>
         <span class="search__hint f-14 fw-400">укажите дату</span>
@@ -50,6 +50,7 @@
           <option value="5">5 человек</option>
           <option value="6">6 человек</option>
         </select>
+        <fa-icon [icon]="faChevronDown" class="search__select-icon" />
         <span class="search__hint f-14 fw-400">выберите из списка</span>
       </div>
 
@@ -63,12 +64,15 @@
     </div>
 
     <div class="live-input">
-      <input
-        type="text"
-        class="live-input__field f-16 fw-700"
-        placeholder="Живой инпут"
-        [(ngModel)]="liveText"
-      />
+      <div class="live-input__wrapper">
+        <input
+          type="text"
+          class="live-input__field f-16 fw-700"
+          placeholder="Живой инпут"
+          [(ngModel)]="liveText"
+        />
+        <fa-icon [icon]="faChevronRight" class="live-input__icon" />
+      </div>
       <span class="live-input__text f-16 fw-700">{{ liveText }}</span>
     </div>
   </div>
@@ -80,8 +84,7 @@
       <img src="images/about-mountains.png" alt="Горные массивы" class="about-trip__image-back" />
       <img src="images/about-house.png" alt="Домик в горах" class="about-trip__image-front" />
       <span class="about-trip__play">
-        <img src="images/about-circle-icon.svg" alt="" class="about-trip__play-circle" />
-        <img src="images/about-triangle-icon.svg" alt="" class="about-trip__play-triangle" />
+        <fa-icon [icon]="faCirclePlay" class="about-trip__play-icon" />
       </span>
     </div>
 
@@ -121,8 +124,7 @@
         @for (item of advantages; track item.title) {
           <div class="programs__item">
             <div class="programs__item-icon">
-              <img [src]="item.iconBg" alt="" class="programs__item-icon-bg" />
-              <img [src]="item.icon" alt="" class="programs__item-icon-image" />
+              <fa-icon [icon]="item.icon" class="programs__item-icon-image" />
             </div>
             <div class="programs__item-text">
               <h2 class="programs__item-title f-18 fw-700">{{ item.title }}</h2>
@@ -169,13 +171,7 @@
         <div class="destinations__card">
           <img class="destinations__card-image" [src]="item.image" [alt]="item.title" />
           <div class="destinations__card-rating">
-            <img
-              class="destinations__card-star-icon"
-              src="images/destinations-star-icon.svg"
-              alt=""
-              width="17.11"
-              height="16.36"
-            />
+            <fa-icon [icon]="faStar" class="destinations__card-star-icon" />
             <span class="destinations__card-item-rating f-14 fw-700">{{ item.rating }}</span>
           </div>
           <div class="destinations__card-info">
