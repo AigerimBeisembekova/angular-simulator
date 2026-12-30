@@ -9,6 +9,7 @@ import { MessageComponent } from './components/message/message.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { MessageService } from './services/message.service';
 import { LoaderComponent } from './components/loader/loader.component';
+import { ThemeService } from './services/theme.service';
 
 interface Tour {
   name: string;
@@ -24,6 +25,7 @@ interface Tour {
 export class AppComponent {
   protected readonly messageService = inject(MessageService);
   private readonly storageService = inject(StorageService);
+  private readonly themeService = inject(ThemeService);
 
   private readonly numbers = new Collection<number>([10, 20, 30]);
 

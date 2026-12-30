@@ -1,12 +1,12 @@
 .users {
   padding-top: 200px;
-  background: #f3f5f4;
+  background: var(--section-bg);
   min-height: 100vh;
   padding-bottom: 80px;
 
   &__title {
     text-align: center;
-    color: var(--green-color);
+    color: var(--accent-color);
     padding-bottom: 80px;
   }
 

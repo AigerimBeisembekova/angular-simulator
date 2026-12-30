@@ -40,7 +40,7 @@
   &__nav {
     display: flex;
     justify-content: space-between;
-    width: 625px;
+    width: 300px;
   }
 
   &__link {
@@ -70,6 +70,9 @@
 
   &__actions {
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
   &__date {
@@ -116,5 +119,20 @@
     background: var(--white-color);
     color: var(--green-color);
     cursor: pointer;
+  }
+
+  &__toggle-icon {
+    font-size: 18px;
+    color: var(--black-color);
+  }
+
+  &__theme-switch {
+    --p-toggleswitch-width: 3.5rem;
+    --p-toggleswitch-height: 2rem;
+    --p-toggleswitch-handle-size: 1.5rem;
+  }
+
+  &__theme-switch ::ng-deep .p-toggleswitch-handle {
+    background: transparent !important;
   }
 }

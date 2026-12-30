@@ -6,7 +6,7 @@
   max-width: 1180px;
   margin: 0 auto 80px;
   padding: 32px;
-  background: var(--white-color);
+  background: var(--card-bg);
   border-top: 4px solid #d4a373;
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
@@ -41,8 +41,8 @@
     input {
       padding: 10px 12px;
       font-size: 14px;
-      color: var(--green-color);
-      background: #f4f7f5;
+      color: var(--text-color);
+      background: var(--section-bg);
       border: 1px solid #e2e8f0;
       border-radius: 4px;
 

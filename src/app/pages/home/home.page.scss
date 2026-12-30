@@ -28,6 +28,7 @@
   &__field {
     display: flex;
     flex-direction: column;
+    position: relative;
     gap: 8px;
     width: 270px;
   }
@@ -49,10 +50,18 @@
 
   &__control--select {
     appearance: none;
-    background-image: url('/images/arrow.svg');
-    background-repeat: no-repeat;
-    background-position: right 16px center;
     padding: 0 48px 0 16px;
+  }
+
+  &__select-icon {
+    position: absolute;
+    top: 28px;
+    right: 16px;
+    transform: translateY(-50%);
+    font-size: 17px;
+    pointer-events: none;
+    color: var(--white-color);
+    z-index: 1;
   }
 
   &__hint {
@@ -69,19 +78,10 @@
     transform: translateY(-50%);
   }
 
-  &__calendar-body,
-  &__calendar-top {
-    position: absolute;
-    left: 0;
-    display: block;
-  }
-
-  &__calendar-body {
-    top: 0;
-  }
-
-  &__calendar-top {
-    top: 0;
+  &__calendar-icon {
+    font-size: 18px;
+    color: var(--white-color);
+    line-height: 1;
   }
 
   &__date {
@@ -131,6 +131,10 @@
   gap: 50px;
   margin: 15px 0;
 
+  &__wrapper {
+    position: relative;
+  }
+
   &__field {
     width: 270px;
     height: 52px;
@@ -141,9 +145,17 @@
     border-radius: 8px;
     background: transparent;
     color: var(--white-color);
-    background-image: url('/images/live-input-arrow-icon.svg');
-    background-repeat: no-repeat;
-    background-position: right 16px center;
+  }
+
+  &__icon {
+    position: absolute;
+    top: 28px;
+    right: 16px;
+    transform: translateY(-50%);
+    font-size: 17px;
+    pointer-events: none;
+    color: var(--white-color);
+    z-index: 1;
   }
 
   &__field::placeholder {
@@ -207,21 +219,10 @@
     height: 50px;
   }
 
-  &__play-circle {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50px;
-    height: 50px;
-  }
-
-  &__play-triangle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 22px;
-    height: 22px;
-    transform: translate(-50%, -50%);
+  &__play-icon {
+    font-size: 50px;
+    color: #fdfdfd99;
+    line-height: 1;
   }
 
   &__images {
@@ -252,7 +253,7 @@
 }
 
 .programs {
-  background-color: #f3f5f4;
+  background-color: var(--section-bg);
   padding: 100px 0;
 
   &__inner {
@@ -302,23 +303,32 @@
   }
 
   &__item-icon {
-    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 50px;
     height: 50px;
-  }
-
-  &__item-icon-bg {
-    width: 50px;
-    height: 50px;
+    border-radius: 4px;
+    flex-shrink: 0;
   }
 
   &__item-icon-image {
-    position: absolute;
-    width: 36px;
-    height: 36px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    font-size: 24px;
+  }
+
+  &__item:nth-child(1) &__item-icon {
+    background: #e5eeeb;
+    color: #45766a;
+  }
+
+  &__item:nth-child(2) &__item-icon {
+    background: #e3e6ee;
+    color: #6276aa;
+  }
+
+  &__item:nth-child(3) &__item-icon {
+    background: #f3f1e1;
+    color: #f2be22;
   }
 
   &__item-title,
@@ -423,11 +433,17 @@
     top: 50px;
     display: flex;
     align-items: center;
+    line-height: 1;
     gap: 4px;
     padding: 4px 8px;
     background: rgba(253, 253, 253, 0.4);
     border-radius: 4px 0 0 4px;
     right: 0;
+  }
+
+  &__card-star-icon {
+    color: var(--yellow-color);
+    font-size: 17px;
   }
 
   &__card-info {
@@ -483,7 +499,7 @@
 
 .blog {
   padding: 100px 0;
-  background: rgba(243, 245, 244, 1);
+  background: var(--section-bg);
 
   &__inner {
     display: flex;
@@ -521,7 +537,7 @@
     padding: 16px;
     box-sizing: border-box;
     border-radius: 8px;
-    background: var(--white-color);
+    background: var(--card-bg);
     transition: box-shadow 0.3s;
   }
 
@@ -546,12 +562,12 @@
 
   &__card-title {
     margin: 0 0 24px;
-    color: var(--black-color);
+    color: var(--text-color);
     line-height: 32px;
   }
 
   &__card:hover &__card-title {
-    color: var(--green-color);
+    color: var(--accent-color);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -571,7 +587,7 @@
   }
 
   &__card-link {
-    color: var(--green-color);
+    color: var(--accent-color);
     text-decoration: none;
   }
 
